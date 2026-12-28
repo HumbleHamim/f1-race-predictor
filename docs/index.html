@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 Race Lab: Hamim Ahmed</title>
+<style>
+:root{--bg:#0d0f14;--card:#171a22;--line:#2a2f3b;--text:#eef0f4;--dim:#9aa3b2;--red:#ff3b30;--green:#3ddc84}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 16px 60px}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin:24px 0 8px}
+h1 span{color:var(--red)} h2{margin:48px 0 4px} p{margin:8px 0}
+.dim{color:var(--dim)} a{color:var(--text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stats .card b{display:block;font-size:2.2rem;line-height:1.2}
+select,input{background:#0d0f14;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;max-width:100%}
+input{width:80px}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0}
+.bar div{display:flex;align-items:center;justify-content:center;color:#000;font-size:.8rem;font-weight:700;border-right:3px solid var(--card);min-width:0;white-space:nowrap}
+.SOFT{background:#ff5a52}.MEDIUM{background:#ffd43b}.HARD{background:#e9ecef}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.good{color:var(--green)} .bad{color:var(--red)}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} td,th{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>F1 <span>Race Lab</span></h1>
+<p>Two machine learning projects on Formula 1 racing, by
+<a href="https://github.com/HumbleHamim/f1-race-predictor">Hamim Ahmed (see the code)</a>.</p>
+<p class="dim">New to F1? Drivers race many laps. Tyres wear out and get slower. A driver can stop for new ones (a "pit stop"), which costs time. Pole position means starting first.</p>
+<div class="stats" id="stats"></div>
+
+<h2>1. Pit stop simulator</h2>
+<p class="dim">Pick a 2024 race. See the fastest plan the model finds, then try to beat it.</p>
+<div class="card">
+  <label>Race <select id="race"></select></label>
+  <p id="info" class="dim"></p>
+  <h3>The model's best plans</h3>
+  <div id="best"></div>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">Your plan</h3>
+  <div id="stints"></div>
+  <div class="row"><label><input type="checkbox" id="third" style="width:auto"> Add a second stop</label></div>
+  <div id="yourbar"></div>
+  <p id="verdict" aria-live="polite"></p>
+</div>
+
+<h2>2. Who will win?</h2>
+<p class="dim">For each season the model learned only from earlier seasons, then picked a winner for every race using the starting order and recent results.</p>
+<div class="card">
+  <div class="row"><label>Season <select id="season"></select></label><label>Race <select id="gp"></select></label></div>
+  <div id="pred"></div>
+</div>
+<div class="card scroll"><table id="seasons"></table></div>
+
+<h2>How it works, and where it fails</h2>
+<div class="card">
+<p><b>Simulator:</b> linear regression estimates tyre wear and the effect of the car getting lighter. Races with little data lean on the all-race average (ridge regression). Then every one-stop and two-stop plan is tried.</p>
+<p><b>Predictor:</b> logistic regression on starting position, recent form, wins, reliability and track history.</p>
+<p><b>Limits:</b> no traffic, weather or safety cars. Tyre wear is treated as a straight line. The simulator learns from the same race it is shown on, so it is a look back, not a forecast. The predictor beats "pick the pole sitter" by only a few races, which could be luck.</p>
+<p class="dim">Data: <a href="https://api.jolpi.ca">Jolpica F1 API</a> (results) and <a href="https://github.com/TracingInsights/2024">TracingInsights</a> (laps). Not affiliated with Formula 1.</p>
+</div>
+</main>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const S = DATA.strategies, P = DATA.predictions;
+const title = t => t[0] + t.slice(1).toLowerCase();
+const option = (value, text) => new Option(text, value);
+
+const hits = P.filter(r => r.hit).length, pole = P.filter(r => r.pole_won).length;
+const pct = n => (100 * n / P.length).toFixed(1) + "%";
+const same = S.filter(s => s.best[0].plan.length - 1 === s.leader.stops).length;
+$("stats").innerHTML = [
+  [pct(hits), `winners picked correctly across ${P.length} races`],
+  [pct(pole), "for the simple rule: pick the pole sitter"],
+  [`${same}/${S.length}`, "races where the simulator's stop count matches the first car home (checked in hindsight)"]
+].map(([n, t]) => `<div class="card"><b>${n}</b>${t}</div>`).join("");
+
+function time(m, plan) {
+  let total = m.pit_loss * (plan.length - 1);
+  for (const [tyre, n] of plan) total += n * m.tyres[tyre].offset + m.tyres[tyre].wear * n * (n + 1) / 2;
+  return total;
+}
+const bar = (plan, laps) => '<div class="bar">' + plan.map(([t, n]) =>
+  `<div class="${t}" style="width:${100 * n / laps}%" title="${title(t)}: ${n} laps">${title(t)} ${n}</div>`).join("") + "</div>";
+
+let model;
+function showRace() {
+  model = S[$("race").value];
+  $("info").textContent = `${model.laps} laps. A pit stop costs about ${model.pit_loss.toFixed(0)} seconds. ` +
+    `First car across the line (${model.leader.driver}) changed tyres ${model.leader.stops} time(s).`;
+  const top = model.best[0].seconds;
+  $("best").innerHTML = model.best.map((b, i) =>
+    `<div class="dim">${b.plan.length - 1} stop(s): ${i ? (b.seconds - top).toFixed(1) + " s slower" : "fastest"}</div>` + bar(b.plan, model.laps)).join("");
+  $("third").checked = model.best[0].plan.length === 3;
+  buildStints();
+}
+function buildStints() {
+  const count = $("third").checked ? 3 : 2, names = Object.keys(model.tyres);
+  const found = model.best.find(b => b.plan.length === count), best = found && found.plan;
+  $("stints").innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const row = document.createElement("div"); row.className = "row";
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", `Tyre for part ${i + 1}`);
+    names.forEach(t => select.add(option(t, title(t))));
+    select.value = names[i % names.length];
+    if (best) select.value = best[i][0];
+    row.append(`Part ${i + 1}: `, select);
+    if (i < count - 1) {
+      const input = document.createElement("input");
+      Object.assign(input, {type: "number", min: 1, max: model.laps - 1, value: best ? best[i][1] : Math.floor(model.laps / count)});
+      input.setAttribute("aria-label", `Laps in part ${i + 1}`);
+      row.append(input, " laps");
+    } else row.append(" until the finish");
+    $("stints").append(row);
+  }
+  judge();
+}
+function judge() {
+  const rows = [...$("stints").children];
+  let used = 0;
+  const plan = rows.map((row, i) => {
+    const n = i < rows.length - 1 ? Math.floor(+row.querySelector("input").value) : model.laps - used;
+    used += n;
+    return [row.querySelector("select").value, n];
+  });
+  const out = $("verdict"), fail = msg => { $("yourbar").innerHTML = ""; out.className = "bad"; out.textContent = msg; };
+  if (plan.some(([, n]) => n < 1)) return fail("Each part needs at least 1 lap, and the total cannot pass the race length.");
+  if (new Set(plan.map(p => p[0])).size < 2) return fail("In a dry race you must use at least two different tyre types.");
+  $("yourbar").innerHTML = bar(plan, model.laps);
+  const tooLong = plan.find(([t, n]) => n > model.tyres[t].max_laps);
+  if (tooLong) { out.className = "bad"; out.textContent = `${title(tooLong[0])} for ${tooLong[1]} laps is longer than drivers really ran it here, so no honest estimate.`; return; }
+  const gap = time(model, plan) - model.best[0].seconds;
+  const short = plan.some(([, n]) => n < 8);
+  out.className = gap <= 0.05 ? "good" : "";
+  out.textContent = gap <= 0.05 ? "You matched the model's fastest plan." :
+    `Your plan is ${gap.toFixed(1)} seconds slower than the model's fastest.` + (short ? " (Very short parts are outside what the model searches.)" : "");
+}
+
+S.forEach((s, i) => $("race").add(option(i, s.race + " Grand Prix")));
+$("race").onchange = showRace; $("third").onchange = buildStints; $("stints").oninput = judge;
+showRace();
+
+const years = [...new Set(P.map(r => r.season))].reverse();
+years.forEach(y => $("season").add(option(y, y)));
+function showSeason() {
+  $("gp").innerHTML = "";
+  P.forEach((r, i) => { if (r.season == $("season").value) $("gp").add(option(i, r.race)); });
+  showPrediction();
+}
+function showPrediction() {
+  const r = P[$("gp").value];
+  $("pred").innerHTML = `<p class="${r.hit ? "good" : "bad"}"><b>${r.hit ? "Correct" : "Wrong"}.</b> Winner: ${r.winner}</p>` +
+    r.picks.map(([n, p]) => `<div>${n}: ${(p * 100).toFixed(0)}% score</div><div style="height:8px;border-radius:4px;background:var(--red);width:${p * 100}%"></div>`).join("");
+}
+$("season").onchange = showSeason; $("gp").onchange = showPrediction;
+showSeason();
+
+$("seasons").innerHTML = "<tr><th>Season</th><th>Races</th><th>Model correct</th><th>Pole rule correct</th></tr>" +
+  years.map(y => { const r = P.filter(x => x.season === y);
+    return `<tr><td>${y}</td><td>${r.length}</td><td>${r.filter(x => x.hit).length}</td><td>${r.filter(x => x.pole_won).length}</td></tr>`; }).join("");
+</script>
+</body>
+</html>
