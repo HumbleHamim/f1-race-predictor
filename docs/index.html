@@ -43,7 +43,18 @@ input[type=number]{width:84px}
 .bar div{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;border-right:3px solid #fff;white-space:nowrap;overflow:hidden;min-width:0}
 .SOFT{background:#ff8a84}.MEDIUM{background:#ffd43b}.HARD{background:#d8dbe0}
 footer{margin-top:56px;background:var(--dark);color:#c9ced8;padding:28px 0;font-size:.9rem}
-@media (max-width:720px){.hero{grid-template-columns:1fr}.band,.card{padding:18px}}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.band,.card{padding:18px}.podium{gap:6px;font-size:.8rem}.step{padding:8px 2px}.step b{font-size:.82rem}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:18px 0 8px;text-align:center}
+.step{background:#f0f0ec;border-top:8px solid var(--team);border-radius:12px 12px 4px 4px;padding:10px 6px;overflow-wrap:anywhere}
+.step b{display:block;line-height:1.25} .step .place{font-size:1.6rem;font-weight:800}
+.p1{order:2;min-height:170px} .p2{order:1;min-height:140px} .p3{order:3;min-height:122px}
+.meter i{background:var(--team,var(--red))}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--team);margin-right:8px}
+ol.lineup{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px}
+.lineup li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-left:6px solid var(--team);border-radius:10px;padding:4px 6px 4px 10px}
+.lineup li span{flex:1;min-width:0;line-height:1.3}
+button{font:inherit;min-width:38px;min-height:38px;border:1px solid #b9bbc2;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.3;cursor:default}
 </style>
 </head>
 <body>
@@ -97,10 +108,16 @@ footer{margin-top:56px;background:var(--dark);color:#c9ced8;padding:28px 0;font-
   <h2 id="nextTitle">Next race</h2>
   <p class="dim" id="nextNote"></p>
   <div class="card">
-    <h3>Try it: who starts at the front?</h3>
-    <p class="dim">The real starting order is not known until qualifying. Leave all three empty for the early forecast, or choose your own front three and watch the chances change.</p>
-    <div class="row" id="front"></div>
-    <div id="forecast" aria-live="polite"></div>
+    <h3>Predicted podium</h3>
+    <p class="dim" id="mode"></p>
+    <div id="podium" aria-live="polite"></div>
+    <details><summary>See all 22 drivers</summary><div id="forecast"></div></details>
+  </div>
+  <div class="card">
+    <h3>Build your own starting grid</h3>
+    <p class="dim">Move drivers up or down. The first one starts on pole. The podium above updates as you go.</p>
+    <button type="button" id="reset">Reset to early forecast</button>
+    <ol class="lineup" id="lineup"></ol>
   </div>
 </section>
 
@@ -162,7 +179,12 @@ const P = DATA.predictions, N = DATA.next, S = DATA.strategies, C = DATA.champio
 const option = (value, text) => new Option(text, value);
 const title = t => t[0] + t.slice(1).toLowerCase();
 const niceDate = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
-const people = list => list.map(([name, c]) => `<div class="person"><b>${name}</b><span>${(100 * c).toFixed(0)}%</span><div class="meter"><i style="width:${100 * c}%"></i></div></div>`).join("");
+const COLORS = {mercedes: "#00b3a4", ferrari: "#e10600", red_bull: "#1e41a5", mclaren: "#ff8000", alpine: "#ff6fb5", williams: "#0a84ff",
+  aston_martin: "#00665e", haas: "#8d9196", rb: "#6c7cff", audi: "#8a1f11", cadillac: "#222222", sauber: "#2fbf4a", renault: "#e8c300"};
+const color = team => COLORS[team] || "#777";
+const people = list => list.map(([name, c, team]) => `<div class="person" style="--team:${color(team)}"><b><span class="dot"></span>${name}</b><span>${(100 * c).toFixed(c < 0.095 ? 1 : 0)}%</span><div class="meter"><i style="width:${100 * c}%"></i></div></div>`).join("");
+const podium = list => '<div class="podium">' + list.slice(0, 3).map(([name, c, team], i) =>
+  `<div class="step p${i + 1}" style="--team:${color(team)}"><span class="place">${i + 1}</span><b>${name}</b><span class="dim">${(100 * c).toFixed(0)}% to win</span></div>`).join("") + "</div>";
 
 $("champs").innerHTML = `<h3>${C.season} champions</h3><p>Driver: <b>${C.drivers[0].name}</b> (${C.drivers[0].points} points), ahead of ${C.drivers[1].name} and ${C.drivers[2].name}.<br>Team: <b>${C.team}</b>.</p>`;
 
@@ -171,6 +193,7 @@ const pct = key => (100 * count(key) / P.length).toFixed(1) + "%";
 $("stats").innerHTML = [
   [pct("hit"), `winners picked after qualifying, over ${P.length} races`],
   [pct("pole_hit"), "for the simple rule it must beat: \"whoever starts first wins\""],
+  [(100 * P.filter(r => r.picks.some(p => p[0] === r.winner)).length / P.length).toFixed(1) + "%", "of races, the real winner was in the model's top three"],
   [pct("early_hit"), `winners picked before qualifying (the rule "last race's winner wins again" gets ${pct("last_hit")})`]
 ].map(([n, t]) => `<div class="card"><span class="big">${n}</span>${t}</div>`).join("") +
   `<p class="dim" style="grid-column:1/-1">The lead over the simple rule after qualifying is small (${count("hit") - count("pole_hit")} races), so it could be luck.</p>`;
@@ -178,42 +201,46 @@ $("stats").innerHTML = [
 // next race forecast
 $("nextTitle").textContent = `${N.race}, ${niceDate(N.date)}`;
 $("nextNote").textContent = "Entry list for 2027 from F1DB. Form comes from races up to the end of 2026, so treat this as an early guess.";
-const labels = ["1st (pole)", "2nd", "3rd"];
-labels.forEach((label, i) => {
-  const box = document.createElement("label"), select = document.createElement("select");
-  select.add(option("", "Not chosen"));
-  N.drivers.map((d, j) => [d.name, j]).sort().forEach(([name, j]) => select.add(option(j, name)));
-  select.onchange = () => {
-    [...$("front").querySelectorAll("select")].forEach(other => { if (other !== select && other.value === select.value) other.value = ""; });
-    showForecast();
-  };
-  box.append(label + " ", select);
-  $("front").append(box);
-});
 function chances(model, rows) {
   const raw = rows.map(values => 1 / (1 + Math.exp(-model.features.reduce((sum, f, k) => sum + model.weights[k] * values[f], model.intercept))));
   const total = raw.reduce((a, b) => a + b, 0);
-  return raw.map((r, i) => [N.drivers[i].name, r / total]);
+  return raw.map(r => r / total);
 }
+const early = chances(N.models.early, N.drivers.map(d => d.values));
+const byForecast = early.map((c, i) => i).sort((a, b) => early[b] - early[a]);
+let grid = [...byForecast], custom = false;
 function showForecast() {
-  const chosen = [...$("front").querySelectorAll("select")].map(s => s.value === "" ? null : +s.value);
-  let result;
-  if (chosen.every(c => c === null)) result = chances(N.models.early, N.drivers.map(d => d.values));
-  else {
-    // drivers not chosen fill the other places in order of the early forecast
-    const order = chances(N.models.early, N.drivers.map(d => d.values)).map(([, c], i) => [c, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-    const places = {};
-    chosen.forEach((driver, i) => { if (driver !== null) places[driver] = i + 1; });
-    let next = 1;
-    order.filter(i => !(i in places)).forEach(i => {
-      while (chosen[next - 1] !== undefined && chosen[next - 1] !== null) next++;
-      places[i] = next++;
-    });
-    result = chances(N.models.full, N.drivers.map((d, i) => ({...d.values, grid: places[i], is_pole: places[i] === 1 ? 1 : 0})));
-  }
-  $("forecast").innerHTML = people(result.sort((a, b) => b[1] - a[1]).slice(0, 5));
+  const c = custom ? chances(N.models.full, N.drivers.map((d, i) => {
+    const place = grid.indexOf(i) + 1;
+    return {...d.values, grid: place, is_pole: place === 1 ? 1 : 0};
+  })) : early;
+  const ranked = c.map((p, i) => [N.drivers[i].name, p, N.drivers[i].id]).sort((a, b) => b[1] - a[1]);
+  $("mode").textContent = custom ? "Using your starting grid. Drivers are ranked by their chance to win." : "Early forecast, before qualifying. Drivers are ranked by their chance to win.";
+  $("podium").innerHTML = podium(ranked);
+  $("forecast").innerHTML = people(ranked);
 }
-showForecast();
+function showLineup() {
+  $("lineup").innerHTML = grid.map((i, place) => {
+    const d = N.drivers[i];
+    return `<li style="--team:${color(d.id)}"><b>${place + 1}</b><span>${d.name}<br><small class="dim">${d.team}</small></span>
+      <button type="button" data-i="${i}" data-move="top" aria-label="Move ${d.name} to pole" ${place ? "" : "disabled"}>⤒</button>
+      <button type="button" data-i="${i}" data-move="up" aria-label="Move ${d.name} up" ${place ? "" : "disabled"}>↑</button>
+      <button type="button" data-i="${i}" data-move="down" aria-label="Move ${d.name} down" ${place < grid.length - 1 ? "" : "disabled"}>↓</button></li>`;
+  }).join("");
+}
+$("lineup").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const {i, move} = button.dataset, from = grid.indexOf(+i);
+  grid.splice(from, 1);
+  grid.splice(move === "top" ? 0 : move === "up" ? from - 1 : from + 1, 0, +i);
+  custom = true;
+  showLineup(); showForecast();
+  const again = $("lineup").querySelector(`[data-i="${i}"][data-move="${move}"]:not(:disabled)`);
+  if (again) again.focus({preventScroll: true});
+};
+$("reset").onclick = () => { grid = [...byForecast]; custom = false; showLineup(); showForecast(); };
+showLineup(); showForecast();
 
 // past races
 const years = [...new Set(P.map(r => r.season))].reverse();
@@ -226,7 +253,8 @@ function showSeason() {
 }
 function showRacePick() {
   const r = P[$("gp").value];
-  $("pred").innerHTML = `<p class="${r.hit ? "good" : "bad"}">${r.hit ? "✓ Correct" : "✗ Wrong"}. Real winner: ${r.winner}</p><p class="dim">The model's top three after qualifying:</p>` + people(r.picks);
+  $("pred").innerHTML = `<p class="${r.hit ? "good" : "bad"}">${r.hit ? "✓ Correct" : "✗ Wrong"}. Real winner: ${r.winner}</p><p class="dim">The model's top three after qualifying:</p>` + podium(r.picks) +
+    `<p><b>Real podium:</b> ${r.real.map(([n, t], i) => `<span style="--team:${color(t)}"><span class="dot"></span>${i + 1}. ${n}</span>`).join(" &nbsp; ")}</p>`;
 }
 $("season").onchange = showSeason; $("gp").onchange = showRacePick;
 showSeason();

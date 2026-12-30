@@ -6,7 +6,7 @@ Machine learning on Formula 1: **who wins a race, and when should a driver stop 
 
 ![Screenshot of the website](docs/screenshot.png)
 
-The website explains F1 for beginners, forecasts the next race, shows every past prediction and has a pit stop game.
+The website explains F1 for beginners, forecasts the next race with a podium view, lets you build your own starting grid, shows every past prediction and has a pit stop game.
 
 ## Results
 
@@ -47,6 +47,8 @@ walk-forward backtesting, leave-one-race-out testing, ridge regression, simulati
     pytest
 
 To add new results: `git clone --depth 1 https://github.com/f1db/f1db ../f1db`, then `python src/update_data.py ../f1db`.
+
+Tried and left out: adding each driver's qualifying time gap did not help (111 correct with it, 112 without).
 
 ## Limits
 - No weather, traffic or safety cars. Car upgrades and new season changes are unknown to the model.

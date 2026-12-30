@@ -32,6 +32,8 @@ def backtest(df, first_season=2018):
             races.append({
                 "season": year, "round": int(number), "race": race["race_name"].iloc[0],
                 "winner": winner["driver"],
+                "teams": dict(zip(race["driver"], race["constructor"])),
+                "real": race.nsmallest(3, "position")["driver"].tolist(),
                 "picks": [[d, round(float(c), 3)] for d, c in zip(top["driver"], top["chance"])],
                 "hit": bool(top["driver"].iloc[0] == winner["driver"]),
                 "early_hit": bool(race.loc[race["early"].idxmax(), "won"] == 1),
@@ -56,7 +58,7 @@ def forecast(df, next_race):
         model = train(df, features)
         models[key] = {"features": features, "intercept": float(model.intercept_[0]),
                        "weights": [float(w) for w in model.coef_[0]]}
-    drivers = [{"name": e["name"], "team": e["team"],
+    drivers = [{"name": e["name"], "team": e["team"], "id": e["constructor"],
                 "values": {f: round(float(table.loc[e["driver"], f]), 3) for f in EARLY}}
                for e in next_race["entries"]]
     return {"race": next_race["race_name"], "date": next_race["date"],

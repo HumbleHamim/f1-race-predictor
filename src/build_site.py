@@ -31,7 +31,9 @@ if __name__ == "__main__":
     past = backtest(df)
     for race in past:
         race["winner"] = names.get(race["winner"], race["winner"])
-        race["picks"] = [[names.get(d, d), c] for d, c in race["picks"]]
+        teams = race.pop("teams")
+        race["picks"] = [[names.get(d, d), c, teams[d]] for d, c in race["picks"]]
+        race["real"] = [[names.get(d, d), teams[d]] for d in race["real"]]
     data = {
         "predictions": past,
         "next": forecast(df, load_next_race()),
