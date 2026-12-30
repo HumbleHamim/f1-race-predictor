@@ -4,117 +4,264 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>F1 Race Lab: Hamim Ahmed</title>
+<meta name="description" content="Learn Formula 1 in a minute, then see a machine learning model that picks race winners.">
 <style>
-:root{--bg:#0d0f14;--card:#171a22;--line:#2a2f3b;--text:#eef0f4;--dim:#9aa3b2;--red:#ff3b30;--green:#3ddc84}
+:root{--bg:#fafaf8;--card:#fff;--ink:#15171c;--dim:#5b6270;--line:#e4e4df;--red:#d9121f;--dark:#14161c;--green:#0f7a43}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:24px 16px 60px}
-h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin:24px 0 8px}
-h1 span{color:var(--red)} h2{margin:48px 0 4px} p{margin:8px 0}
-.dim{color:var(--dim)} a{color:var(--text)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.stats .card b{display:block;font-size:2.2rem;line-height:1.2}
-select,input{background:#0d0f14;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;max-width:100%}
-input{width:80px}
-.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0}
-.bar div{display:flex;align-items:center;justify-content:center;color:#000;font-size:.8rem;font-weight:700;border-right:3px solid var(--card);min-width:0;white-space:nowrap}
-.SOFT{background:#ff5a52}.MEDIUM{background:#ffd43b}.HARD{background:#e9ecef}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.good{color:var(--green)} .bad{color:var(--red)}
-.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} td,th{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.car{display:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;display:flex;gap:20px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;font-size:.92rem} nav a:hover{text-decoration:underline} nav b{margin-right:auto}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+section{padding:56px 0 8px}
+h1{font-size:clamp(2.2rem,6.5vw,3.8rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:0 0 8px} h3{margin:0 0 6px;line-height:1.3}
+p{margin:8px 0} .dim{color:var(--dim)} .tag{color:var(--red);font-weight:700;margin-bottom:4px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;padding-top:56px}
+.hero svg{width:100%;height:auto}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;margin:10px 8px 0 0}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.grid .card{margin:0}
+.big{display:block;font-size:2.4rem;font-weight:800;line-height:1.2}
+.band{background:var(--dark);color:#fff;border-radius:20px;padding:28px;margin-top:24px}
+.band .dim{color:#b8bfcc}
+details{border-bottom:1px solid var(--line);padding:10px 0} summary{cursor:pointer;font-weight:600}
+select,input{font:inherit;padding:8px 10px;border:1px solid #b9bbc2;border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:84px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:8px}
+.person{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:2px 10px;margin-top:12px}
+.person b{font-weight:600} .person span{text-align:right;font-variant-numeric:tabular-nums}
+.meter{grid-column:1/-1;height:10px;background:#ececE7;border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.good{color:var(--green);font-weight:700} .bad{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} td,th{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.bar{display:flex;height:36px;border-radius:10px;overflow:hidden;margin:6px 0;border:1px solid var(--line)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;border-right:3px solid #fff;white-space:nowrap;overflow:hidden;min-width:0}
+.SOFT{background:#ff8a84}.MEDIUM{background:#ffd43b}.HARD{background:#d8dbe0}
+footer{margin-top:56px;background:var(--dark);color:#c9ced8;padding:28px 0;font-size:.9rem}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.band,.card{padding:18px}}
 </style>
 </head>
 <body>
-<main>
-<h1>F1 <span>Race Lab</span></h1>
-<p>Two machine learning projects on Formula 1 racing, by
-<a href="https://github.com/HumbleHamim/f1-race-predictor">Hamim Ahmed (see the code)</a>.</p>
-<p class="dim">New to F1? Drivers race many laps. Tyres wear out and get slower. A driver can stop for new ones (a "pit stop"), which costs time. Pole position means starting first.</p>
-<div class="stats" id="stats"></div>
+<nav aria-label="Sections"><b>F1 Race Lab</b><a href="#basics">New to F1?</a><a href="#model">The AI model</a><a href="#next">Next race</a><a href="#past">Past races</a><a href="#how">How it works</a><a href="#game">Pit stop game</a></nav>
+<main class="wrap">
 
-<h2>1. Pit stop simulator</h2>
-<p class="dim">Pick a 2024 race. See the fastest plan the model finds, then try to beat it.</p>
-<div class="card">
-  <label>Race <select id="race"></select></label>
-  <p id="info" class="dim"></p>
-  <h3>The model's best plans</h3>
-  <div id="best"></div>
-</div>
-<div class="card">
-  <h3 style="margin-top:0">Your plan</h3>
-  <div id="stints"></div>
-  <div class="row"><label><input type="checkbox" id="third" style="width:auto"> Add a second stop</label></div>
-  <div id="yourbar"></div>
-  <p id="verdict" aria-live="polite"></p>
-</div>
+<header class="hero">
+  <div>
+    <p class="tag">A machine learning project by Hamim Ahmed</p>
+    <h1>Can a computer guess who wins a Formula 1 race?</h1>
+    <p>This site explains F1 in simple words, then shows a model that learned from real race results to pick winners.</p>
+    <a class="btn" href="#basics">I'm new to F1</a><a class="btn alt" href="#model">Show me the model</a>
+  </div>
+  <svg viewBox="0 0 320 220" role="img" aria-label="A car going round a race track">
+    <path id="track" d="M60 40H220C300 40 300 110 230 112S180 180 110 180 20 170 24 110 30 40 60 40Z" fill="none" stroke="#14161c" stroke-width="26" stroke-linejoin="round"/>
+    <path d="M60 40H220C300 40 300 110 230 112S180 180 110 180 20 170 24 110 30 40 60 40Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 10"/>
+    <path d="M100 26v28" stroke="#fff" stroke-width="6" stroke-dasharray="4 4"/>
+    <circle class="car" r="9" fill="#d9121f" stroke="#fff" stroke-width="2"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#track"/></animateMotion></circle>
+  </svg>
+</header>
 
-<h2>2. Who will win?</h2>
-<p class="dim">For each season the model learned only from earlier seasons, then picked a winner for every race using the starting order and recent results.</p>
-<div class="card">
-  <div class="row"><label>Season <select id="season"></select></label><label>Race <select id="gp"></select></label></div>
-  <div id="pred"></div>
-</div>
-<div class="card scroll"><table id="seasons"></table></div>
+<section id="basics">
+  <p class="tag">Start here</p>
+  <h2>Formula 1 in one minute</h2>
+  <p>Formula 1 (F1) is a world championship for very fast single-seat racing cars. In 2026 there were <b>11 teams with 2 drivers each</b>. A race is called a <b>Grand Prix</b>: drivers go round a track many times, usually about 305 km in total, and the first across the line wins.</p>
+  <div class="grid">
+    <div class="card"><h3>1. Practice</h3><p>Teams test the car and learn the track. No points.</p></div>
+    <div class="card"><h3>2. Qualifying</h3><p>Each driver tries to set the fastest lap. This decides the <b>starting order</b>. First place on it is called <b>pole position</b>.</p></div>
+    <div class="card"><h3>3. The race</h3><p>The big event. The top 10 finishers score points: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1. Some weekends also have a short "sprint" race.</p></div>
+  </div>
+  <div class="card">
+    <h3>Words you will hear</h3>
+    <details><summary>Lap</summary><p>One full loop of the track.</p></details>
+    <details><summary>Pit stop</summary><p>The driver drives into the garage lane to get new tyres. The car stands still for only a few seconds, but the whole detour costs about 20 seconds or more.</p></details>
+    <details><summary>Soft, medium and hard tyres</summary><p>Soft tyres are usually fastest but wear out sooner. Hard tyres are slower but last longer.</p></details>
+    <details><summary>DNF</summary><p>"Did not finish": a crash or a broken car.</p></details>
+    <details><summary>Championship</summary><p>Points from every race are added up. The driver with the most wins the drivers' title. Teams have their own title.</p></details>
+  </div>
+  <div class="card" id="champs"></div>
+</section>
 
-<h2>How it works, and where it fails</h2>
-<div class="card">
-<p><b>Simulator:</b> linear regression estimates tyre wear and the effect of the car getting lighter. Races with little data lean on the all-race average (ridge regression). Then every one-stop and two-stop plan is tried.</p>
-<p><b>Predictor:</b> logistic regression on starting position, recent form, wins, reliability and track history.</p>
-<p><b>Limits:</b> no traffic, weather or safety cars. Tyre wear is treated as a straight line. The simulator learns from the same race it is shown on, so it is a look back, not a forecast. The predictor beats "pick the pole sitter" by only a few races, which could be luck.</p>
-<p class="dim">Data: <a href="https://api.jolpi.ca">Jolpica F1 API</a> (results) and <a href="https://github.com/TracingInsights/2024">TracingInsights</a> (laps). Not affiliated with Formula 1.</p>
-</div>
+<section id="model">
+  <p class="tag">The AI part</p>
+  <h2>My model: learn from the past, pick a winner</h2>
+  <p>A <b>machine learning model</b> is a program that finds patterns in examples instead of being told the rules. This one studied real results since 2014: who started where, who had been doing well, whose car kept breaking.</p>
+  <div class="grid" id="stats"></div>
+</section>
+
+<section id="next">
+  <p class="tag">Prediction</p>
+  <h2 id="nextTitle">Next race</h2>
+  <p class="dim" id="nextNote"></p>
+  <div class="card">
+    <h3>Try it: who starts at the front?</h3>
+    <p class="dim">The real starting order is not known until qualifying. Leave all three empty for the early forecast, or choose your own front three and watch the chances change.</p>
+    <div class="row" id="front"></div>
+    <div id="forecast" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="past">
+  <p class="tag">Did it work?</p>
+  <h2>Past races, real results</h2>
+  <p class="dim">For each season the model learned only from earlier seasons. So it never saw the answer before guessing.</p>
+  <div class="card">
+    <div class="row"><label>Season <select id="season"></select></label><label>Race <select id="gp"></select></label></div>
+    <div id="pred" aria-live="polite"></div>
+  </div>
+  <div class="card scroll"><table id="seasons"></table></div>
+</section>
+
+<section id="how">
+  <p class="tag">Behind the scenes</p>
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Collect</h3><p>Real results of every race from 2014 to 2026.</p></div>
+    <div class="card"><h3>2. Describe</h3><p>For each driver: recent finishes, wins, points, team strength, breakdowns and record at this track. Only earlier races are used.</p></div>
+    <div class="card"><h3>3. Train</h3><p>A method called <b>logistic regression</b> learns how much each of these matters.</p></div>
+    <div class="card"><h3>4. Test</h3><p>Guess seasons it has not seen and compare with simple rules.</p></div>
+  </div>
+  <div class="band">
+    <h2>Why is this useful?</h2>
+    <p>Racing teams make decisions from data. Predicting results and planning pit stops are small versions of that work. The same steps (collect, clean, train, test) are used in sport, business and health.</p>
+    <p class="dim">This is a student learning project. It is not betting advice.</p>
+  </div>
+  <div class="card"><h3>What it cannot do</h3>
+    <p>It knows nothing about weather, crashes to come, safety cars or upgrades to a car. A new season can change which teams are fast, so early forecasts are the weakest. The percentages are the model's estimates, scaled to add up to 100%, not measured odds.</p></div>
+</section>
+
+<section id="game">
+  <p class="tag">Bonus</p>
+  <h2>Pit stop game</h2>
+  <p>Pick a 2024 race and plan when to change tyres. The aim is the <b>shortest total time</b>. Can you match the model?</p>
+  <div class="card">
+    <label>Race <select id="race"></select></label>
+    <p id="info" class="dim"></p>
+    <h3>Your plan</h3>
+    <div id="stints"></div>
+    <div class="row"><label><input type="checkbox" id="third"> Stop twice instead of once</label></div>
+    <div id="yourbar"></div>
+    <p id="verdict" aria-live="polite"></p>
+    <details><summary>Show the model's best plans</summary><div id="best"></div></details>
+  </div>
+  <p class="dim">The game is a look back at races that already happened. It ignores traffic and safety cars and treats tyre wear as a straight line.</p>
+</section>
 </main>
+<footer><div class="wrap">
+  <p>Code: <a href="https://github.com/HumbleHamim/f1-race-predictor">github.com/HumbleHamim/f1-race-predictor</a></p>
+  <p>Data: <a href="https://github.com/f1db/f1db">F1DB</a> (CC BY 4.0), <a href="https://api.jolpi.ca">Jolpica F1 API</a> and <a href="https://github.com/TracingInsights/2024">TracingInsights</a>. Not affiliated with Formula 1.</p>
+</div></footer>
+
 <script src="data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const S = DATA.strategies, P = DATA.predictions;
-const title = t => t[0] + t.slice(1).toLowerCase();
+const P = DATA.predictions, N = DATA.next, S = DATA.strategies, C = DATA.champions;
 const option = (value, text) => new Option(text, value);
+const title = t => t[0] + t.slice(1).toLowerCase();
+const niceDate = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
+const people = list => list.map(([name, c]) => `<div class="person"><b>${name}</b><span>${(100 * c).toFixed(0)}%</span><div class="meter"><i style="width:${100 * c}%"></i></div></div>`).join("");
 
-const hits = P.filter(r => r.hit).length, pole = P.filter(r => r.pole_won).length;
-const pct = n => (100 * n / P.length).toFixed(1) + "%";
-const same = S.filter(s => s.best[0].plan.length - 1 === s.leader.stops).length;
+$("champs").innerHTML = `<h3>${C.season} champions</h3><p>Driver: <b>${C.drivers[0].name}</b> (${C.drivers[0].points} points), ahead of ${C.drivers[1].name} and ${C.drivers[2].name}.<br>Team: <b>${C.team}</b>.</p>`;
+
+const count = key => P.filter(r => r[key]).length;
+const pct = key => (100 * count(key) / P.length).toFixed(1) + "%";
 $("stats").innerHTML = [
-  [pct(hits), `winners picked correctly across ${P.length} races`],
-  [pct(pole), "for the simple rule: pick the pole sitter"],
-  [`${same}/${S.length}`, "races where the simulator's stop count matches the first car home (checked in hindsight)"]
-].map(([n, t]) => `<div class="card"><b>${n}</b>${t}</div>`).join("");
+  [pct("hit"), `winners picked after qualifying, over ${P.length} races`],
+  [pct("pole_hit"), "for the simple rule it must beat: \"whoever starts first wins\""],
+  [pct("early_hit"), `winners picked before qualifying (the rule "last race's winner wins again" gets ${pct("last_hit")})`]
+].map(([n, t]) => `<div class="card"><span class="big">${n}</span>${t}</div>`).join("") +
+  `<p class="dim" style="grid-column:1/-1">The lead over the simple rule after qualifying is small (${count("hit") - count("pole_hit")} races), so it could be luck.</p>`;
 
-function time(m, plan) {
-  let total = m.pit_loss * (plan.length - 1);
-  for (const [tyre, n] of plan) total += n * m.tyres[tyre].offset + m.tyres[tyre].wear * n * (n + 1) / 2;
-  return total;
+// next race forecast
+$("nextTitle").textContent = `${N.race}, ${niceDate(N.date)}`;
+$("nextNote").textContent = "Entry list for 2027 from F1DB. Form comes from races up to the end of 2026, so treat this as an early guess.";
+const labels = ["1st (pole)", "2nd", "3rd"];
+labels.forEach((label, i) => {
+  const box = document.createElement("label"), select = document.createElement("select");
+  select.add(option("", "Not chosen"));
+  N.drivers.map((d, j) => [d.name, j]).sort().forEach(([name, j]) => select.add(option(j, name)));
+  select.onchange = () => {
+    [...$("front").querySelectorAll("select")].forEach(other => { if (other !== select && other.value === select.value) other.value = ""; });
+    showForecast();
+  };
+  box.append(label + " ", select);
+  $("front").append(box);
+});
+function chances(model, rows) {
+  const raw = rows.map(values => 1 / (1 + Math.exp(-model.features.reduce((sum, f, k) => sum + model.weights[k] * values[f], model.intercept))));
+  const total = raw.reduce((a, b) => a + b, 0);
+  return raw.map((r, i) => [N.drivers[i].name, r / total]);
 }
-const bar = (plan, laps) => '<div class="bar">' + plan.map(([t, n]) =>
-  `<div class="${t}" style="width:${100 * n / laps}%" title="${title(t)}: ${n} laps">${title(t)} ${n}</div>`).join("") + "</div>";
+function showForecast() {
+  const chosen = [...$("front").querySelectorAll("select")].map(s => s.value === "" ? null : +s.value);
+  let result;
+  if (chosen.every(c => c === null)) result = chances(N.models.early, N.drivers.map(d => d.values));
+  else {
+    // drivers not chosen fill the other places in order of the early forecast
+    const order = chances(N.models.early, N.drivers.map(d => d.values)).map(([, c], i) => [c, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    const places = {};
+    chosen.forEach((driver, i) => { if (driver !== null) places[driver] = i + 1; });
+    let next = 1;
+    order.filter(i => !(i in places)).forEach(i => {
+      while (chosen[next - 1] !== undefined && chosen[next - 1] !== null) next++;
+      places[i] = next++;
+    });
+    result = chances(N.models.full, N.drivers.map((d, i) => ({...d.values, grid: places[i], is_pole: places[i] === 1 ? 1 : 0})));
+  }
+  $("forecast").innerHTML = people(result.sort((a, b) => b[1] - a[1]).slice(0, 5));
+}
+showForecast();
 
+// past races
+const years = [...new Set(P.map(r => r.season))].reverse();
+years.forEach(y => $("season").add(option(y, y)));
+function showSeason() {
+  $("gp").innerHTML = "";
+  P.forEach((r, i) => { if (r.season == $("season").value) $("gp").add(option(i, r.race)); });
+  $("gp").selectedIndex = $("gp").options.length - 1;
+  showRacePick();
+}
+function showRacePick() {
+  const r = P[$("gp").value];
+  $("pred").innerHTML = `<p class="${r.hit ? "good" : "bad"}">${r.hit ? "✓ Correct" : "✗ Wrong"}. Real winner: ${r.winner}</p><p class="dim">The model's top three after qualifying:</p>` + people(r.picks);
+}
+$("season").onchange = showSeason; $("gp").onchange = showRacePick;
+showSeason();
+$("seasons").innerHTML = "<tr><th>Season</th><th>Races</th><th>Model right</th><th>\"Starts first\" rule right</th></tr>" +
+  years.map(y => { const r = P.filter(x => x.season === y);
+    return `<tr><td>${y}</td><td>${r.length}</td><td>${r.filter(x => x.hit).length}</td><td>${r.filter(x => x.pole_hit).length}</td></tr>`; }).join("");
+
+// pit stop game
 let model;
+const bar = plan => '<div class="bar">' + plan.map(([t, n]) => `<div class="${t}" style="width:${100 * n / model.laps}%" title="${title(t)}: ${n} laps">${title(t)} ${n}</div>`).join("") + "</div>";
+function time(plan) {
+  return plan.reduce((total, [t, n]) => total + n * model.tyres[t].offset + model.tyres[t].wear * n * (n + 1) / 2, model.pit_loss * (plan.length - 1));
+}
 function showRace() {
   model = S[$("race").value];
-  $("info").textContent = `${model.laps} laps. A pit stop costs about ${model.pit_loss.toFixed(0)} seconds. ` +
-    `First car across the line (${model.leader.driver}) changed tyres ${model.leader.stops} time(s).`;
+  $("info").textContent = `${model.laps} laps. One pit stop costs about ${model.pit_loss.toFixed(0)} seconds.`;
   const top = model.best[0].seconds;
-  $("best").innerHTML = model.best.map((b, i) =>
-    `<div class="dim">${b.plan.length - 1} stop(s): ${i ? (b.seconds - top).toFixed(1) + " s slower" : "fastest"}</div>` + bar(b.plan, model.laps)).join("");
+  $("best").innerHTML = model.best.map((b, i) => `<div class="dim">${b.plan.length - 1} stop(s): ${i ? (b.seconds - top).toFixed(1) + " seconds slower" : "fastest"}</div>` + bar(b.plan)).join("");
   $("third").checked = model.best[0].plan.length === 3;
   buildStints();
 }
 function buildStints() {
-  const count = $("third").checked ? 3 : 2, names = Object.keys(model.tyres);
-  const found = model.best.find(b => b.plan.length === count), best = found && found.plan;
+  const parts = $("third").checked ? 3 : 2, names = Object.keys(model.tyres);
+  const found = model.best.find(b => b.plan.length === parts), best = found && found.plan;
   $("stints").innerHTML = "";
-  for (let i = 0; i < count; i++) {
-    const row = document.createElement("div"); row.className = "row";
-    const select = document.createElement("select");
+  for (let i = 0; i < parts; i++) {
+    const row = document.createElement("div"), select = document.createElement("select");
+    row.className = "row";
     select.setAttribute("aria-label", `Tyre for part ${i + 1}`);
     names.forEach(t => select.add(option(t, title(t))));
-    select.value = names[i % names.length];
-    if (best) select.value = best[i][0];
+    select.value = best ? best[i][0] : names[i % names.length];
     row.append(`Part ${i + 1}: `, select);
-    if (i < count - 1) {
+    if (i < parts - 1) {
       const input = document.createElement("input");
-      Object.assign(input, {type: "number", min: 1, max: model.laps - 1, value: best ? best[i][1] : Math.floor(model.laps / count)});
+      Object.assign(input, {type: "number", min: 1, max: model.laps - 1, value: best ? (i === 0 && best[parts - 1][1] + 3 <= model.tyres[best[parts - 1][0]].max_laps ? best[i][1] - 3 : best[i][1]) : Math.min(Math.floor(model.laps / parts), model.tyres[select.value].max_laps)});
       input.setAttribute("aria-label", `Laps in part ${i + 1}`);
       row.append(input, " laps");
     } else row.append(" until the finish");
@@ -130,41 +277,19 @@ function judge() {
     used += n;
     return [row.querySelector("select").value, n];
   });
-  const out = $("verdict"), fail = msg => { $("yourbar").innerHTML = ""; out.className = "bad"; out.textContent = msg; };
-  if (plan.some(([, n]) => n < 1)) return fail("Each part needs at least 1 lap, and the total cannot pass the race length.");
-  if (new Set(plan.map(p => p[0])).size < 2) return fail("In a dry race you must use at least two different tyre types.");
-  $("yourbar").innerHTML = bar(plan, model.laps);
-  const tooLong = plan.find(([t, n]) => n > model.tyres[t].max_laps);
-  if (tooLong) { out.className = "bad"; out.textContent = `${title(tooLong[0])} for ${tooLong[1]} laps is longer than drivers really ran it here, so no honest estimate.`; return; }
-  const gap = time(model, plan) - model.best[0].seconds;
-  const short = plan.some(([, n]) => n < 8);
-  out.className = gap <= 0.05 ? "good" : "";
-  out.textContent = gap <= 0.05 ? "You matched the model's fastest plan." :
-    `Your plan is ${gap.toFixed(1)} seconds slower than the model's fastest.` + (short ? " (Very short parts are outside what the model searches.)" : "");
+  const out = $("verdict"), say = (cls, msg) => { out.className = cls; out.textContent = msg; };
+  $("yourbar").innerHTML = "";
+  if (plan.some(([, n]) => n < 1)) return say("bad", "Each part needs at least 1 lap, and the total cannot pass the race length.");
+  $("yourbar").innerHTML = bar(plan);
+  if (new Set(plan.map(p => p[0])).size < 2) return say("bad", "In a dry race you must use at least two different tyre types.");
+  const long = plan.find(([t, n]) => n > model.tyres[t].max_laps);
+  if (long) return say("bad", `${title(long[0])} tyres for ${long[1]} laps is longer than drivers really used them here, so there is no honest estimate. Try fewer laps.`);
+  const gap = time(plan) - model.best[0].seconds;
+  say(gap <= 0.05 ? "good" : "", gap <= 0.05 ? "You matched the model's fastest plan!" : `Your plan is ${gap.toFixed(1)} seconds slower than the model's fastest.`);
 }
-
 S.forEach((s, i) => $("race").add(option(i, s.race + " Grand Prix")));
 $("race").onchange = showRace; $("third").onchange = buildStints; $("stints").oninput = judge;
 showRace();
-
-const years = [...new Set(P.map(r => r.season))].reverse();
-years.forEach(y => $("season").add(option(y, y)));
-function showSeason() {
-  $("gp").innerHTML = "";
-  P.forEach((r, i) => { if (r.season == $("season").value) $("gp").add(option(i, r.race)); });
-  showPrediction();
-}
-function showPrediction() {
-  const r = P[$("gp").value];
-  $("pred").innerHTML = `<p class="${r.hit ? "good" : "bad"}"><b>${r.hit ? "Correct" : "Wrong"}.</b> Winner: ${r.winner}</p>` +
-    r.picks.map(([n, p]) => `<div>${n}: ${(p * 100).toFixed(0)}% score</div><div style="height:8px;border-radius:4px;background:var(--red);width:${p * 100}%"></div>`).join("");
-}
-$("season").onchange = showSeason; $("gp").onchange = showPrediction;
-showSeason();
-
-$("seasons").innerHTML = "<tr><th>Season</th><th>Races</th><th>Model correct</th><th>Pole rule correct</th></tr>" +
-  years.map(y => { const r = P.filter(x => x.season === y);
-    return `<tr><td>${y}</td><td>${r.length}</td><td>${r.filter(x => x.hit).length}</td><td>${r.filter(x => x.pole_won).length}</td></tr>`; }).join("");
 </script>
 </body>
 </html>

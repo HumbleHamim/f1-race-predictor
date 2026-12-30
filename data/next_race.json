@@ -1,0 +1,141 @@
+{
+ "season": 2027,
+ "round": 1,
+ "race_name": "Bahrain Grand Prix",
+ "date": "2027-03-14",
+ "circuit": "bahrain",
+ "entries": [
+  {
+   "driver": "alonso",
+   "name": "Fernando Alonso",
+   "constructor": "aston_martin",
+   "team": "Aston Martin"
+  },
+  {
+   "driver": "stroll",
+   "name": "Lance Stroll",
+   "constructor": "aston_martin",
+   "team": "Aston Martin"
+  },
+  {
+   "driver": "albon",
+   "name": "Alexander Albon",
+   "constructor": "williams",
+   "team": "Williams"
+  },
+  {
+   "driver": "sainz",
+   "name": "Carlos Sainz Jr.",
+   "constructor": "williams",
+   "team": "Williams"
+  },
+  {
+   "driver": "bortoleto",
+   "name": "Gabriel Bortoleto",
+   "constructor": "audi",
+   "team": "Audi"
+  },
+  {
+   "driver": "hulkenberg",
+   "name": "Nico Hülkenberg",
+   "constructor": "audi",
+   "team": "Audi"
+  },
+  {
+   "driver": "perez",
+   "name": "Sergio Pérez",
+   "constructor": "cadillac",
+   "team": "Cadillac"
+  },
+  {
+   "driver": "bottas",
+   "name": "Valtteri Bottas",
+   "constructor": "cadillac",
+   "team": "Cadillac"
+  },
+  {
+   "driver": "gasly",
+   "name": "Pierre Gasly",
+   "constructor": "alpine",
+   "team": "Alpine"
+  },
+  {
+   "driver": "colapinto",
+   "name": "Franco Colapinto",
+   "constructor": "alpine",
+   "team": "Alpine"
+  },
+  {
+   "driver": "norris",
+   "name": "Lando Norris",
+   "constructor": "mclaren",
+   "team": "McLaren"
+  },
+  {
+   "driver": "piastri",
+   "name": "Oscar Piastri",
+   "constructor": "mclaren",
+   "team": "McLaren"
+  },
+  {
+   "driver": "antonelli",
+   "name": "Kimi Antonelli",
+   "constructor": "mercedes",
+   "team": "Mercedes"
+  },
+  {
+   "driver": "russell",
+   "name": "George Russell",
+   "constructor": "mercedes",
+   "team": "Mercedes"
+  },
+  {
+   "driver": "hadjar",
+   "name": "Isack Hadjar",
+   "constructor": "red_bull",
+   "team": "Red Bull"
+  },
+  {
+   "driver": "max_verstappen",
+   "name": "Max Verstappen",
+   "constructor": "red_bull",
+   "team": "Red Bull"
+  },
+  {
+   "driver": "leclerc",
+   "name": "Charles Leclerc",
+   "constructor": "ferrari",
+   "team": "Ferrari"
+  },
+  {
+   "driver": "hamilton",
+   "name": "Lewis Hamilton",
+   "constructor": "ferrari",
+   "team": "Ferrari"
+  },
+  {
+   "driver": "bearman",
+   "name": "Oliver Bearman",
+   "constructor": "haas",
+   "team": "Haas"
+  },
+  {
+   "driver": "rafael_camara",
+   "name": "Rafael Câmara",
+   "constructor": "haas",
+   "team": "Haas"
+  },
+  {
+   "driver": "arvid_lindblad",
+   "name": "Arvid Lindblad",
+   "constructor": "rb",
+   "team": "Racing Bulls"
+  },
+  {
+   "driver": "lawson",
+   "name": "Liam Lawson",
+   "constructor": "rb",
+   "team": "Racing Bulls"
+  }
+ ]
+}

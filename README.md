@@ -6,17 +6,20 @@ Machine learning on Formula 1: **who wins a race, and when should a driver stop 
 
 ![Screenshot of the website](docs/screenshot.png)
 
+The website explains F1 for beginners, forecasts the next race, shows every past prediction and has a pit stop game.
+
 ## Results
 
-**Winner prediction** (191 races, 2018 to 25 October 2026; each season is predicted using earlier seasons only)
+**Winner prediction** (196 races, 2018 to 2026; each season is predicted using earlier seasons only)
 
 | Method | Winners picked correctly |
 |---|---|
-| Logistic regression | **57.6%** |
-| Gradient boosting | 55.5% |
-| Baseline: the driver who starts first wins | 53.9% |
+| Model, after qualifying (logistic regression) | **57.1%** |
+| Baseline: the driver who starts first wins | 53.6% |
+| Model, before qualifying | 45.4% |
+| Baseline: last race's winner wins again | 35.7% |
 
-The gain over the baseline is small (7 races), so it could be luck. Starting first is very hard to beat.
+The lead over the starting-first rule is small (7 races), so it could be luck.
 
 **Lap time on unseen races** (21 dry races of 2024, one race left out each time)
 
@@ -37,21 +40,19 @@ walk-forward backtesting, leave-one-race-out testing, ridge regression, simulati
 
 ## Run it
     pip install -r requirements.txt
-    python src/features.py       # winner features
-    python src/train_v2.py       # adds reliability and track features
-    python src/backtest.py       # winner results
+    python src/features.py       # model inputs
+    python src/backtest.py       # compare logistic regression and boosting
     python src/test_new_race.py  # lap time results
-    python src/build_site.py     # website numbers
+    python src/build_site.py     # website numbers and next race forecast
     pytest
 
-The data is included. To download it again, run `src/download_data.py` (results) and `src/get_laps.py` (laps).
+To add new results: `git clone --depth 1 https://github.com/f1db/f1db ../f1db`, then `python src/update_data.py ../f1db`.
 
 ## Limits
-- No traffic, weather or safety cars.
-- Tyre wear is treated as a straight line.
-- The last races of 2026 are not included.
-- Wet races are left out of the tyre work.
+- No weather, traffic or safety cars. Car upgrades and new season changes are unknown to the model.
+- The next race forecast uses 2026 form, so it is an early guess.
+- Tyre wear is treated as a straight line, and wet races are left out of the tyre work.
 
 ## Data
-[Jolpica F1 API](https://api.jolpi.ca) and [TracingInsights/2024](https://github.com/TracingInsights/2024) (MIT licence).
+[F1DB](https://github.com/f1db/f1db) (CC BY 4.0), [Jolpica F1 API](https://api.jolpi.ca) and [TracingInsights/2024](https://github.com/TracingInsights/2024) (MIT licence).
 This is a student project, not affiliated with Formula 1.

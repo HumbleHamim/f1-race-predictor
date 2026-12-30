@@ -5500,3 +5500,113 @@ season,round,race_name,date,circuit,driver,constructor,grid,position,status,poin
 2026,18,United States Grand Prix,2026-10-25,americas,bottas,cadillac,19,20,Retired,0.0
 2026,18,United States Grand Prix,2026-10-25,americas,colapinto,alpine,20,21,Retired,0.0
 2026,18,United States Grand Prix,2026-10-25,americas,bearman,haas,13,22,Retired,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,max_verstappen,red_bull,5,1,Finished,25.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,hamilton,ferrari,1,2,Finished,18.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,antonelli,mercedes,4,3,Finished,15.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,leclerc,ferrari,3,4,Finished,12.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,norris,mclaren,6,5,Finished,10.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,russell,mercedes,2,6,Finished,8.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,lawson,rb,0,7,Finished,6.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,bortoleto,audi,13,8,Finished,4.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,hadjar,red_bull,7,9,Finished,2.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,ryo_hirakawa,haas,18,10,Finished,1.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,albon,williams,16,11,Finished,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,sainz,williams,15,12,Finished,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,piastri,mclaren,12,13,Finished,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,hulkenberg,audi,10,14,Finished,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,colapinto,alpine,11,15,Finished,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,perez,cadillac,20,16,Finished,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,gasly,alpine,9,17,Finished,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,arvid_lindblad,rb,8,18,Collision,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,bearman,haas,14,19,Collision damage,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,bottas,cadillac,21,20,Suspension,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,stroll,aston_martin,19,21,Engine,0.0
+2026,19,Mexican Grand Prix,2026-11-01,rodriguez,alonso,aston_martin,17,22,Engine,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,norris,mclaren,1,1,Finished,25.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,max_verstappen,red_bull,21,2,Finished,18.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,hadjar,red_bull,5,3,Finished,15.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,russell,mercedes,7,4,Finished,12.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,antonelli,mercedes,2,5,Finished,10.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,piastri,mclaren,10,6,Finished,8.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,lawson,rb,3,7,Finished,6.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,leclerc,ferrari,14,8,Finished,4.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,hamilton,ferrari,20,9,Finished,2.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,hulkenberg,audi,4,10,Finished,1.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,arvid_lindblad,rb,18,11,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,alonso,aston_martin,8,12,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,colapinto,alpine,13,13,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,gasly,alpine,15,14,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,albon,williams,9,15,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,bortoleto,audi,19,16,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,bearman,haas,6,17,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,perez,cadillac,22,18,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,sainz,williams,12,19,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,rafael_camara,haas,11,20,Finished,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,stroll,aston_martin,16,21,Battery,0.0
+2026,20,São Paulo Grand Prix,2026-11-08,interlagos,bottas,cadillac,17,22,Wheel nut,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,max_verstappen,red_bull,1,1,Finished,25.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,norris,mclaren,3,2,Finished,18.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,piastri,mclaren,17,3,Finished,15.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,antonelli,mercedes,6,4,Finished,12.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,gasly,alpine,8,5,Finished,10.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,colapinto,alpine,9,6,Finished,8.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,hamilton,ferrari,11,7,Finished,6.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,sainz,williams,20,8,Finished,4.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,russell,mercedes,2,9,Finished,2.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,leclerc,ferrari,10,10,Finished,1.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,hulkenberg,audi,12,11,Finished,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,bortoleto,audi,13,12,Finished,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,bearman,haas,22,13,Finished,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,lawson,rb,0,14,Finished,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,hadjar,red_bull,4,15,Finished,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,rafael_camara,haas,15,16,Finished,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,stroll,aston_martin,21,17,Finished,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,bottas,cadillac,19,18,Finished,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,alonso,aston_martin,18,19,Engine,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,arvid_lindblad,rb,5,20,Spun off,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,perez,cadillac,16,21,Collision,0.0
+2026,21,Las Vegas Grand Prix,2026-11-22,vegas,albon,williams,14,22,Brakes,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,antonelli,mercedes,2,1,Finished,25.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,russell,mercedes,1,2,Finished,18.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,piastri,mclaren,4,3,Finished,15.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,max_verstappen,red_bull,6,4,Finished,12.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,norris,mclaren,3,5,Finished,10.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,hamilton,ferrari,9,6,Finished,8.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,leclerc,ferrari,7,7,Finished,6.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,hadjar,red_bull,5,8,Finished,4.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,lawson,rb,10,9,Finished,2.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,bortoleto,audi,13,10,Finished,1.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,bearman,haas,11,11,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,hulkenberg,audi,15,12,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,colapinto,alpine,14,13,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,gasly,alpine,12,14,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,sainz,williams,16,15,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,rafael_camara,haas,18,16,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,albon,williams,17,17,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,perez,cadillac,22,18,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,bottas,cadillac,21,19,Finished,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,alonso,aston_martin,19,20,Battery,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,stroll,aston_martin,20,21,Injury,0.0
+2026,22,Qatar Grand Prix,2026-11-29,losail,arvid_lindblad,rb,8,22,Collision damage,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,max_verstappen,red_bull,4,1,Finished,25.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,piastri,mclaren,5,2,Finished,18.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,antonelli,mercedes,2,3,Finished,15.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,russell,mercedes,3,4,Finished,12.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,norris,mclaren,7,5,Finished,10.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,hamilton,ferrari,6,6,Finished,8.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,leclerc,ferrari,8,7,Finished,6.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,hadjar,red_bull,1,8,Finished,4.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,gasly,alpine,11,9,Finished,2.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,bearman,haas,14,10,Finished,1.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,colapinto,alpine,13,11,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,hulkenberg,audi,12,12,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,lawson,rb,10,13,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,sainz,williams,15,14,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,rafael_camara,haas,18,15,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,alonso,aston_martin,19,16,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,albon,williams,17,17,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,stroll,aston_martin,20,18,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,perez,cadillac,22,19,Finished,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,bortoleto,audi,16,20,Hydraulics,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,bottas,cadillac,21,21,Hydraulics,0.0
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,arvid_lindblad,rb,9,22,Collision,0.0

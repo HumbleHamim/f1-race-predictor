@@ -1,0 +1,18 @@
+{
+ "season": 2026,
+ "drivers": [
+  {
+   "name": "Kimi Antonelli",
+   "points": 442
+  },
+  {
+   "name": "Max Verstappen",
+   "points": 341
+  },
+  {
+   "name": "George Russell",
+   "points": 294
+  }
+ ],
+ "team": "Mercedes"
+}
