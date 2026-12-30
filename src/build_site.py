@@ -1,5 +1,6 @@
 """Create docs/data.js, the numbers shown on the website."""
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -34,7 +35,10 @@ if __name__ == "__main__":
         teams = race.pop("teams")
         race["picks"] = [[names.get(d, d), c, teams[d]] for d, c in race["picks"]]
         race["real"] = [[names.get(d, d), teams[d]] for d in race["real"]]
+    today = datetime.now(timezone(timedelta(hours=6))).date()   # Bangladesh time
     data = {
+        "updated": today.isoformat(),
+        "results_up_to": pd.read_csv("data/races.csv")["date"].max(),
         "predictions": past,
         "next": forecast(df, load_next_race()),
         "champions": read("data/champions.json"),

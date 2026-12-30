@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>F1 Race Lab: Hamim Ahmed</title>
 <meta name="description" content="Learn Formula 1 in a minute, then see a machine learning model that picks race winners.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="F1 Race Lab: can a computer guess who wins?">
+<meta property="og:description" content="A beginner's guide to F1 and a machine learning model that picks race winners. By Hamim Ahmed.">
+<meta property="og:url" content="https://humblehamim.github.io/f1-race-predictor/">
+<meta property="og:image" content="https://humblehamim.github.io/f1-race-predictor/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#fafaf8;--card:#fff;--ink:#15171c;--dim:#5b6270;--line:#e4e4df;--red:#d9121f;--dark:#14161c;--green:#0f7a43}
 *{box-sizing:border-box}
@@ -66,6 +74,8 @@ button:disabled{opacity:.3;cursor:default}
     <p class="tag">A machine learning project by Hamim Ahmed</p>
     <h1>Can a computer guess who wins a Formula 1 race?</h1>
     <p>This site explains F1 in simple words, then shows a model that learned from real race results to pick winners.</p>
+    <p id="score"></p>
+    <p class="dim" id="updated"></p>
     <a class="btn" href="#basics">I'm new to F1</a><a class="btn alt" href="#model">Show me the model</a>
   </div>
   <svg viewBox="0 0 320 220" role="img" aria-label="A car going round a race track">
@@ -185,6 +195,10 @@ const color = team => COLORS[team] || "#777";
 const people = list => list.map(([name, c, team]) => `<div class="person" style="--team:${color(team)}"><b><span class="dot"></span>${name}</b><span>${(100 * c).toFixed(c < 0.095 ? 1 : 0)}%</span><div class="meter"><i style="width:${100 * c}%"></i></div></div>`).join("");
 const podium = list => '<div class="podium">' + list.slice(0, 3).map(([name, c, team], i) =>
   `<div class="step p${i + 1}" style="--team:${color(team)}"><span class="place">${i + 1}</span><b>${name}</b><span class="dim">${(100 * c).toFixed(0)}% to win</span></div>`).join("") + "</div>";
+
+const share = key => (100 * P.filter(r => r[key]).length / P.length).toFixed(1) + "%";
+$("score").innerHTML = `<b>Tested on ${P.length} real races:</b> the model picked <b>${share("hit")}</b> of winners after qualifying. The simple rule "whoever starts first wins" got ${share("pole_hit")}.`;
+$("updated").textContent = `Last updated ${niceDate(DATA.updated)}. Race results up to ${niceDate(DATA.results_up_to)}.`;
 
 $("champs").innerHTML = `<h3>${C.season} champions</h3><p>Driver: <b>${C.drivers[0].name}</b> (${C.drivers[0].points} points), ahead of ${C.drivers[1].name} and ${C.drivers[2].name}.<br>Team: <b>${C.team}</b>.</p>`;
 
